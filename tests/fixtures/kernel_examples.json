@@ -1,0 +1,206 @@
+{
+  "agent_request": {
+    "schema_version": 1,
+    "project_id": "1e7b9d6cba0843ca9d0f065782b841d4",
+    "run_id": "b7328f928edd4affa111847bd68b8663",
+    "task_id": "check",
+    "attempt": 1,
+    "agent_id": "verifier",
+    "role": "verifier",
+    "objective": "two nonempty records produce 2",
+    "capabilities": [
+      "coding.check"
+    ],
+    "dependency_ids": [
+      "implement"
+    ],
+    "input_refs": [],
+    "expected_outputs": [],
+    "checks": [
+      "two nonempty records produce 2"
+    ],
+    "risk": "low",
+    "attempt_limit": 2,
+    "reservation_id": "590ef4e68ffa40d3a1054b234a731c25",
+    "deadline": "2026-12-12T10:05:00Z"
+  },
+  "agent_response": {
+    "schema_version": 1,
+    "run_id": "b7328f928edd4affa111847bd68b8663",
+    "task_id": "implement",
+    "attempt": 1,
+    "reservation_id": "e71c53ec46f146b587023ede493b0f63",
+    "status": "succeeded",
+    "outputs": [
+      {
+        "schema_version": 1,
+        "project_id": "1e7b9d6cba0843ca9d0f065782b841d4",
+        "artifact_id": "reviewed",
+        "version": 1,
+        "digest": "abababababababababababababababababababababababababababababababab",
+        "media_type": "text/x-shellscript"
+      }
+    ],
+    "model": "deterministic-fixture",
+    "usage": {
+      "schema_version": 1,
+      "tokens": 1200,
+      "cost_usd": 0.0,
+      "tool_calls": 0,
+      "worker_seconds": 0.0
+    },
+    "error": null
+  },
+  "denied": {
+    "schema_version": 1,
+    "code": "approval_required",
+    "retryable": true,
+    "operation_id": "check-1",
+    "detail": "action needs a valid approval"
+  },
+  "events": [
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:1",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 1,
+      "type": "run.created",
+      "task_id": null,
+      "actor": "kernel",
+      "data": {
+        "profile": "coding",
+        "tasks": [
+          "implement",
+          "check"
+        ]
+      },
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:2",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 2,
+      "type": "task.ready",
+      "task_id": "implement",
+      "actor": "kernel",
+      "data": {},
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:3",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 3,
+      "type": "task.leased",
+      "task_id": "implement",
+      "actor": "kernel",
+      "data": {
+        "attempt": 1,
+        "agent_id": "implementer",
+        "reservation_id": "e71c53ec46f146b587023ede493b0f63"
+      },
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:4",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 4,
+      "type": "budget.overage",
+      "task_id": "implement",
+      "actor": "kernel",
+      "data": {
+        "fields": [
+          "tokens"
+        ]
+      },
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:5",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 5,
+      "type": "task.succeeded",
+      "task_id": "implement",
+      "actor": "implementer",
+      "data": {
+        "outputs": [
+          {
+            "schema_version": 1,
+            "project_id": "1e7b9d6cba0843ca9d0f065782b841d4",
+            "artifact_id": "reviewed",
+            "version": 1,
+            "digest": "abababababababababababababababababababababababababababababababab",
+            "media_type": "text/x-shellscript"
+          }
+        ],
+        "model": "deterministic-fixture"
+      },
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:6",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 6,
+      "type": "task.ready",
+      "task_id": "check",
+      "actor": "kernel",
+      "data": {},
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:7",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 7,
+      "type": "task.leased",
+      "task_id": "check",
+      "actor": "kernel",
+      "data": {
+        "attempt": 1,
+        "agent_id": "verifier",
+        "reservation_id": "590ef4e68ffa40d3a1054b234a731c25"
+      },
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:8",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 8,
+      "type": "approval.requested",
+      "task_id": "check",
+      "actor": "kernel",
+      "data": {
+        "approval_id": "911717d7af6245eaa921b49f5be13229",
+        "capability": "coding.check",
+        "operation_key": "check-1",
+        "request_digest": "962c520ea99160c7369b4dd500b9ac73dcc782616b8c6745fe4e930c739c33b7"
+      },
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "b7328f928edd4affa111847bd68b8663:9",
+      "run_id": "b7328f928edd4affa111847bd68b8663",
+      "seq": 9,
+      "type": "action.denied",
+      "task_id": "check",
+      "actor": "verifier",
+      "data": {
+        "capability": "coding.check",
+        "error": {
+          "schema_version": 1,
+          "code": "approval_required",
+          "retryable": true,
+          "operation_id": "check-1",
+          "detail": "action needs a valid approval"
+        }
+      },
+      "created_at": "2026-12-12T10:00:00Z"
+    }
+  ]
+}
