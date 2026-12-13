@@ -4,6 +4,16 @@ Advance independently when your local gate passes. Use contract fixtures for par
 
 ## Phase 1 · Define persistence contracts
 
+**Local gate passed 2026-12-13.** Python 3.13.17, `python -m pytest -q tests/test_storage_phase1.py` reported 3 passed. The fixture binds project research and run run-1, with two versions each of input and finding.
+
+| Caller | Expected | Observed |
+|---|---|---|
+| Worker | Read v1 after v2, reject a foreign project | Returned original bytes, denied foreign reads and writes, rejected mismatched digest and oversize read |
+| Kernel | Commit state and event together with v1 pinned | Ready and running produced sequences 1 and 2. A foreign reference and a conflicting retry added no event |
+| Runtime | Resolve v1 evidence and memory within budget | Returned original and finding v1, accepted the exact boundary with 128 tokens reserved, blocked one token over, denied foreign scope |
+
+See [contracts](../storage/contracts.py), [in-memory fixture](../storage/fixtures.py) and [caller examples](../tests/test_storage_phase1.py). One fixture instance represents one kernel-authorized run. Memory seeds are trusted test inputs. The fixture estimates one token per serialized UTF-8 byte and excludes provider overhead. Durable transactions and retrieval ranking remain in Phases 2 and 3.
+
 **Prerequisites.** Read the release brief and shared contracts for your subsystem.
 
 **Build.** Specify scope keys, memory versions, evidence locators, artifact refs, transaction boundary and prompt budgets. Supply in-memory fixtures.
