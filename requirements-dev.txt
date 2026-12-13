@@ -1,2 +1,2 @@
-pydantic==2.13.4
+-r requirements.txt
 pytest==8.4.2

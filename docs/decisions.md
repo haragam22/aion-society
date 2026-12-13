@@ -23,6 +23,8 @@ The initial entries were recorded by Codex on 2026-12-09. “Planning baseline�
 | D007 | 2026-12-12 | Codex, Haragam Phase 2 | Adopted | Resolve the trusted local Alpine image to its immutable image ID at registry startup. Reviewed shell programs are installed by the application and receive scoped artifact bytes on stdin. The local worker ceiling is 0.5 CPU, 64 MiB memory and a 1 MiB workspace. | [Phase evidence](implementation-haragam.md). |
 | D008 | 2026-12-12 | Codex, Haragam Phase 3 | Adopted | Use a SQLite operation claim before execution and retain uncertain claims for reconciliation. Select Anscombe’s four x means as the first CPU paper fixture, with a versioned input and exact arithmetic. | [Phase evidence](implementation-haragam.md). |
 
+| D009 | 2026-12-13 | Codex, Bhumi Phase 1 | Adopted | Bind each local fixture to a trusted run, derive state from the event append and reuse the worker's ArtifactRef to test isolation and atomic visibility without SQLite. Use a deterministic UTF-8 byte estimate until model-specific accounting is available. | [Local caller tests](../tests/test_storage_phase1.py) and [phase evidence](implementation-bhumi.md). |
+
 ## Decisions still needed
 
 | Decision | Owner | Needed by | Evidence to capture when decided |
